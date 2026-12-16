@@ -542,11 +542,11 @@
         </div>
       </div>
 
-      <nav class="nav-tabs" aria-label="Navigasi Utama">
+     <nav class="nav-tabs" aria-label="Navigasi Utama">
         <button class="nav-btn active" data-view="visitorView" onclick="switchMainView('visitorView')">
           Halaman Pengunjung
         </button>
-        <button class="nav-btn" data-view="adminView" onclick="switchMainView('adminView')">
+        <button class="nav-btn" id="adminNavBtn" style="display: none;" data-view="adminView" onclick="switchMainView('adminView')">
           Halaman Admin
         </button>
       </nav>
@@ -1390,14 +1390,28 @@
       return escapeHtml(str);
     }
 
-    /* =========================================================================
-       INISIALISASI APLIKASI
+   /* =========================================================================
+       INISIALISASI APLIKASI & MODE LINK PENGUNJUNG / ADMIN
        ========================================================================= */
+    function checkAccessMode() {
+      const params = new URLSearchParams(window.location.search);
+      const isAdminMode = params.get("admin") === "1";
+      const adminBtn = document.getElementById("adminNavBtn");
+
+      if (isAdminMode) {
+        adminBtn.style.display = "inline-block";
+      } else {
+        adminBtn.style.display = "none";
+        switchMainView("visitorView");
+      }
+    }
+
     applySchoolBranding();
     populateVisitorDropdowns();
     updateClockAndAutoField();
     refreshAdminStats();
     renderVisitorTable();
+    checkAccessMode();
     setInterval(updateClockAndAutoField, 1000);
   </script>
 </body>
