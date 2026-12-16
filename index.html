@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buku Tamu Digital Sekolah</title>
+  <title>Buku Tamu Digital - MTS Pembangunan UIN Jakarta</title>
   <style>
     :root {
       --primary: #1d4ed8;
@@ -78,7 +78,8 @@
     .brand-logo img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 4px;
     }
 
     .brand-logo-placeholder {
@@ -104,6 +105,10 @@
       background: rgba(255, 255, 255, 0.12);
       padding: 4px;
       border-radius: 10px;
+    }
+
+    .nav-tabs.hidden-nav {
+      display: none;
     }
 
     .nav-btn {
@@ -517,8 +522,7 @@
       .print-header img {
         width: 60px;
         height: 60px;
-        object-fit: cover;
-        border-radius: 8px;
+        object-fit: contain;
       }
       th, td {
         padding: 8px;
@@ -534,18 +538,19 @@
     <div class="header-inner">
       <div class="brand-box">
         <div class="brand-logo" id="headerLogoBox">
-          <span class="brand-logo-placeholder" id="headerLogoFallback">BT</span>
+          <span class="brand-logo-placeholder" id="headerLogoFallback">MP</span>
         </div>
         <div>
           <div class="brand-title" id="headerSchoolName">BUKU TAMU MTS PEMBANGUNAN UIN JAKARTA</div>
-          <div class="brand-sub" id="headerSchoolAddress">Jl. Ibnu Taimia IV Komp Dosen UIN Jakarta
+          <div class="brand-sub" id="headerSchoolAddress">Jl. Ibnu Taimia IV Komp Dosen UIN Jakarta</div>
         </div>
       </div>
-  <nav class="nav-tabs" aria-label="Navigasi Utama">
+
+      <nav class="nav-tabs" id="mainNavTabs" aria-label="Navigasi Utama">
         <button class="nav-btn active" id="visitorNavBtn" data-view="visitorView" onclick="switchMainView('visitorView')">
           Halaman Pengunjung
         </button>
-        <button class="nav-btn" id="adminNavBtn" style="display: none;" data-view="adminView" onclick="switchMainView('adminView')">
+        <button class="nav-btn" id="adminNavBtn" data-view="adminView" onclick="switchMainView('adminView')">
           Halaman Admin
         </button>
       </nav>
@@ -571,7 +576,7 @@
           <div class="grid-2">
             <div class="form-group">
               <label for="vName">1. Nama Lengkap Pengunjung <span class="req">*</span></label>
-              <input type="text" id="vName" required placeholder="Contoh: aje jayadi" />
+              <input type="text" id="vName" required placeholder="Contoh: Budi Santoso" />
             </div>
 
             <div class="form-group">
@@ -601,7 +606,7 @@
             </div>
 
             <div class="form-group">
-              <label>6. Tanggal &amp; Jam Kunjungan (Otomatis)</label>
+              <label for="vAutoDateTime">6. Tanggal &amp; Jam Kunjungan (Otomatis)</label>
               <input type="text" id="vAutoDateTime" readonly />
             </div>
           </div>
@@ -746,7 +751,7 @@
             <div class="form-group">
               <label>Pratinjau Logo Saat Ini</label>
               <div style="display: flex; align-items: center; gap: 12px;">
-                <img id="cfgLogoPreview" src="" alt="Preview Logo" style="width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); display: none;" />
+                <img id="cfgLogoPreview" src="" alt="Preview Logo" style="width: 56px; height: 56px; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); display: none;" />
                 <button type="button" class="btn btn-secondary btn-sm" onclick="removeLogo()">Hapus Logo</button>
               </div>
             </div>
@@ -776,7 +781,7 @@
             <h3 style="font-size: 1rem; margin-bottom: 6px;">Daftar Pegawai / Guru yang Bisa Ditemui</h3>
             <p class="card-desc" style="margin-bottom: 10px;">Tambah atau hapus daftar nama pegawai/guru.</p>
             <div style="display: flex; gap: 8px;">
-              <input type="text" id="newStaffInput" placeholder="Nama &amp; jabatan (cth: Drs. Ahmad - Kepsek)" />
+              <input type="text" id="newStaffInput" placeholder="Nama &amp; jabatan (cth: Kepala Madrasah)" />
               <button type="button" class="btn btn-primary btn-sm" onclick="addStaff()">Tambah</button>
             </div>
             <div class="chip-list" id="staffChipList"></div>
@@ -833,18 +838,15 @@
   <script>
     /* =========================================================================
        KONFIGURASI PENYIMPANAN & DATABASE ONLINE
-       Secara default menggunakan localStorage agar langsung berjalan tanpa setup.
-       Jika ingin menghubungkan ke database online (mis. Firebase / API REST),
-       isi fungsi syncToOnlineDatabase(action, payload) di bawah.
        ========================================================================= */
     const STORAGE_KEYS = {
-      SETTINGS: "btd_sekolah_settings_v1",
-      VISITORS: "btd_sekolah_visitors_v1"
+      SETTINGS: "btd_mts_pembangunan_settings_v1",
+      VISITORS: "btd_mts_pembangunan_visitors_v1"
     };
 
     const DEFAULT_SETTINGS = {
-      schoolName: "MTS PEMBANGUNAN UIN JAKARTA",
-      schoolAddress: "Jl. Ibnu Timia IV Kompleks UIN Jakarta",
+      schoolName: "BUKU TAMU MTS PEMBANGUNAN UIN JAKARTA",
+      schoolAddress: "Jl. Ibnu Taimia IV Komp Dosen UIN Jakarta",
       logoDataUrl: "",
       categories: [
         "Orang tua siswa",
@@ -854,44 +856,47 @@
         "Lainnya"
       ],
       staffList: [
-        "Kepala Sekolah",
-        "Wakasek Kurikulum",
-        "Wakasek Kesiswaan",
+        "Kepala Madrasah",
+        "Wakamad Kurikulum",
+        "Wakamad Kesiswaan",
         "Bagian Tata Usaha (TU)",
         "Guru BK"
       ]
     };
 
     async function syncToOnlineDatabase(action, payload) {
-      // Contoh integrasi database online (Firebase Firestore / REST endpoint):
-      // await fetch("https://your-api-endpoint.com/visitors", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({ action, payload })
-      // });
       return { ok: true, action, payload };
     }
 
-    let settings = loadSettings();
-    let visitors = loadVisitors();
+    function cloneDefaults() {
+      return {
+        schoolName: DEFAULT_SETTINGS.schoolName,
+        schoolAddress: DEFAULT_SETTINGS.schoolAddress,
+        logoDataUrl: DEFAULT_SETTINGS.logoDataUrl,
+        categories: [...DEFAULT_SETTINGS.categories],
+        staffList: [...DEFAULT_SETTINGS.staffList]
+      };
+    }
 
     function loadSettings() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-        if (!raw) return structuredClone(DEFAULT_SETTINGS);
+        if (!raw) return cloneDefaults();
         const parsed = JSON.parse(raw);
+        const fallback = cloneDefaults();
         return {
-          ...structuredClone(DEFAULT_SETTINGS),
-          ...parsed,
+          schoolName: parsed.schoolName || fallback.schoolName,
+          schoolAddress: parsed.schoolAddress || fallback.schoolAddress,
+          logoDataUrl: typeof parsed.logoDataUrl === "string" ? parsed.logoDataUrl : "",
           categories: Array.isArray(parsed.categories) && parsed.categories.length
             ? parsed.categories
-            : structuredClone(DEFAULT_SETTINGS.categories),
+            : fallback.categories,
           staffList: Array.isArray(parsed.staffList) && parsed.staffList.length
             ? parsed.staffList
-            : structuredClone(DEFAULT_SETTINGS.staffList)
+            : fallback.staffList
         };
       } catch {
-        return structuredClone(DEFAULT_SETTINGS);
+        return cloneDefaults();
       }
     }
 
@@ -913,6 +918,9 @@
       localStorage.setItem(STORAGE_KEYS.VISITORS, JSON.stringify(visitors));
       syncToOnlineDatabase("SAVE_VISITORS", visitors);
     }
+
+    let settings = loadSettings();
+    let visitors = loadVisitors();
 
     /* =========================================================================
        WAKTU OTOMATIS & NAVIGASI
@@ -950,7 +958,8 @@
 
     function switchMainView(viewId) {
       document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-      document.getElementById(viewId).classList.add("active");
+      const targetView = document.getElementById(viewId);
+      if (targetView) targetView.classList.add("active");
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.view === viewId);
@@ -995,7 +1004,7 @@
           .filter(Boolean)
           .slice(0, 2)
           .map((w) => w[0].toUpperCase())
-          .join("") || "BT";
+          .join("") || "MP";
         logoBox.innerHTML = `<span class="brand-logo-placeholder">${escapeHtml(initials)}</span>`;
         printLogo.style.display = "none";
       }
@@ -1089,7 +1098,7 @@
       const now = new Date();
       const todayIso = formatDateTimeID(now).isoDate;
       const sevenDaysAgoMs = now.getTime() - 7 * 24 * 60 * 60 * 1000;
-      const currentMonthPrefix = todayIso.slice(0, 7); // YYYY-MM
+      const currentMonthPrefix = todayIso.slice(0, 7);
 
       const dailyCount = visitors.filter((v) => v.isoDate === todayIso).length;
       const weeklyCount = visitors.filter((v) => Number(v.timestamp) >= sevenDaysAgoMs).length;
@@ -1117,10 +1126,10 @@
       return visitors.filter((v) => {
         const matchText =
           !q ||
-          v.name.toLowerCase().includes(q) ||
-          v.origin.toLowerCase().includes(q) ||
-          v.purpose.toLowerCase().includes(q) ||
-          v.host.toLowerCase().includes(q);
+          String(v.name || "").toLowerCase().includes(q) ||
+          String(v.origin || "").toLowerCase().includes(q) ||
+          String(v.purpose || "").toLowerCase().includes(q) ||
+          String(v.host || "").toLowerCase().includes(q);
         const matchDate = !dateVal || v.isoDate === dateVal;
         const matchCat = !catVal || v.category === catVal;
         return matchText && matchDate && matchCat;
@@ -1359,8 +1368,21 @@
     }
 
     /* =========================================================================
-       CETAK LAPORAN & UTILITAS
+       CETAK LAPORAN, MODE LINK & UTILITAS
        ========================================================================= */
+    function checkAccessMode() {
+      const params = new URLSearchParams(window.location.search);
+      const isAdminMode = params.get("admin") === "1";
+      const navTabs = document.getElementById("mainNavTabs");
+
+      if (isAdminMode) {
+        if (navTabs) navTabs.classList.remove("hidden-nav");
+      } else {
+        if (navTabs) navTabs.classList.add("hidden-nav");
+        switchMainView("visitorView");
+      }
+    }
+
     function printReport() {
       applySchoolBranding();
       window.print();
@@ -1388,24 +1410,17 @@
     function escapeAttr(str) {
       return escapeHtml(str);
     }
-/* =========================================================================
-       INISIALISASI APLIKASI & MODE LINK PENGUNJUNG / ADMIN
-       ========================================================================= */
-      function checkAccessMode() {
-      const params = new URLSearchParams(window.location.search);
-      const isAdminMode = params.get("admin") === "1";
-      const visitorBtn = document.getElementById("visitorNavBtn");
-      const adminBtn = document.getElementById("adminNavBtn");
 
-      if (isAdminMode) {
-        visitorBtn.style.display = "inline-block";
-        adminBtn.style.display = "inline-block";
-      } else {
-        visitorBtn.style.display = "none";
-        adminBtn.style.display = "none";
-        switchMainView("visitorView");
-      }
-      }
+    /* =========================================================================
+       INISIALISASI APLIKASI
+       ========================================================================= */
+    applySchoolBranding();
+    populateVisitorDropdowns();
+    updateClockAndAutoField();
+    refreshAdminStats();
+    renderVisitorTable();
+    checkAccessMode();
+    setInterval(updateClockAndAutoField, 1000);
   </script>
 </body>
 </html>
