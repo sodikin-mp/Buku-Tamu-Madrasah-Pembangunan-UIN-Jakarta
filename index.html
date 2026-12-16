@@ -586,7 +586,15 @@
 
             <div class="form-group">
               <label for="vPhone">3. Nomor HP atau WhatsApp <span class="req">*</span></label>
-              <input type="tel" id="vPhone" required placeholder="Contoh: 081234567890" />
+              <input
+                type="tel"
+                id="vPhone"
+                inputmode="numeric"
+                pattern="[0-9]{8,15}"
+                title="Masukkan hanya angka (8-15 digit)"
+                required
+                placeholder="Contoh: 081234567890"
+              />
             </div>
 
             <div class="form-group">
@@ -810,7 +818,14 @@
         </div>
         <div class="form-group">
           <label for="editPhone">Nomor HP / WhatsApp <span class="req">*</span></label>
-          <input type="text" id="editPhone" required />
+          <input
+            type="text"
+            id="editPhone"
+            inputmode="numeric"
+            pattern="[0-9]{8,15}"
+            title="Masukkan hanya angka (8-15 digit)"
+            required
+          />
         </div>
         <div class="form-group">
           <label for="editCategory">Kategori Pengunjung <span class="req">*</span></label>
@@ -1060,12 +1075,13 @@
       const hostSelectVal = document.getElementById("vHost").value;
       const hostCustomVal = document.getElementById("vHostCustom").value.trim();
       const finalHost = hostSelectVal === "__OTHER__" ? hostCustomVal : hostSelectVal;
+      const cleanPhone = document.getElementById("vPhone").value.replace(/\D+/g, "");
 
       const entry = {
         id: "VIS-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
         name: document.getElementById("vName").value.trim(),
         origin: document.getElementById("vOrigin").value.trim(),
-        phone: document.getElementById("vPhone").value.trim(),
+        phone: cleanPhone,
         purpose: document.getElementById("vPurpose").value.trim(),
         host: finalHost,
         category: document.getElementById("vCategory").value,
@@ -1196,7 +1212,7 @@
       document.getElementById("editId").value = item.id;
       document.getElementById("editName").value = item.name;
       document.getElementById("editOrigin").value = item.origin;
-      document.getElementById("editPhone").value = item.phone;
+      document.getElementById("editPhone").value = String(item.phone || "").replace(/\D+/g, "");
       document.getElementById("editCategory").value = item.category;
       document.getElementById("editHost").value = item.host;
       document.getElementById("editPurpose").value = item.purpose;
@@ -1218,7 +1234,7 @@
         ...visitors[idx],
         name: document.getElementById("editName").value.trim(),
         origin: document.getElementById("editOrigin").value.trim(),
-        phone: document.getElementById("editPhone").value.trim(),
+        phone: document.getElementById("editPhone").value.replace(/\D+/g, ""),
         category: document.getElementById("editCategory").value,
         host: document.getElementById("editHost").value.trim(),
         purpose: document.getElementById("editPurpose").value.trim()
@@ -1368,8 +1384,18 @@
     }
 
     /* =========================================================================
-       CETAK LAPORAN, MODE LINK & UTILITAS
+       VALIDASI ANGKA, CETAK LAPORAN, MODE LINK & UTILITAS
        ========================================================================= */
+    function enforceDigitsOnly(inputEl) {
+      if (!inputEl) return;
+      inputEl.addEventListener("input", function () {
+        const cleaned = this.value.replace(/\D+/g, "");
+        if (this.value !== cleaned) {
+          this.value = cleaned;
+        }
+      });
+    }
+
     function checkAccessMode() {
       const params = new URLSearchParams(window.location.search);
       const isAdminMode = params.get("admin") === "1";
@@ -1414,6 +1440,8 @@
     /* =========================================================================
        INISIALISASI APLIKASI
        ========================================================================= */
+    enforceDigitsOnly(document.getElementById("vPhone"));
+    enforceDigitsOnly(document.getElementById("editPhone"));
     applySchoolBranding();
     populateVisitorDropdowns();
     updateClockAndAutoField();
