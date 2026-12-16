@@ -537,8 +537,8 @@
           <span class="brand-logo-placeholder" id="headerLogoFallback">BT</span>
         </div>
         <div>
-          <div class="brand-title" id="headerSchoolName">BUKU TAMU DIGITAL MADRASAH</div>
-          <div class="brand-sub" id="headerSchoolAddress">Jl. Ibnu Taimia IV Komp Dosen UIN Jakarta/div>
+          <div class="brand-title" id="headerSchoolName">BUKU TAMU MTS PEMBANGUNAN UIN JAKARTA</div>
+          <div class="brand-sub" id="headerSchoolAddress">Jl. Ibnu Taimia IV Komp Dosen UIN Jakarta
         </div>
       </div>
 <nav class="nav-tabs" aria-label="Navigasi Utama">
@@ -1391,27 +1391,7 @@
 /* =========================================================================
        INISIALISASI APLIKASI & MODE LINK PENGUNJUNG / ADMIN
        ========================================================================= */
-    function checkAccessMode() {
-      const params = new URLSearchParams(window.location.search);
-      const isAdminMode = params.get("admin") === "1";
-      const adminBtn = document.getElementById("adminNavBtn");
-
-      if (isAdminMode) {
-        adminBtn.style.display = "inline-block";
-      } else {
-        adminBtn.style.display = "none";
-        switchMainView("visitorView");
-      }
-    }
-
-    applySchoolBranding();
-    populateVisitorDropdowns();
-    updateClockAndAutoField();
-    refreshAdminStats();
-    renderVisitorTable();
-    checkAccessMode();
-    setInterval(updateClockAndAutoField, 1000);
-    function checkAccessMode() {
+      function checkAccessMode() {
       const params = new URLSearchParams(window.location.search);
       const isAdminMode = params.get("admin") === "1";
       const visitorBtn = document.getElementById("visitorNavBtn");
