@@ -542,8 +542,8 @@
         </div>
       </div>
 <nav class="nav-tabs" aria-label="Navigasi Utama">
-        <button class="nav-btn active" data-view="visitorView" onclick="switchMainView('visitorView')">
-          
+        <button class="nav-btn active" id="visitorNavBtn" data-view="visitorView" onclick="switchMainView('visitorView')">
+          Halaman Pengunjung
         </button>
         <button class="nav-btn" id="adminNavBtn" style="display: none;" data-view="adminView" onclick="switchMainView('adminView')">
           Halaman Admin
@@ -1411,6 +1411,21 @@
     renderVisitorTable();
     checkAccessMode();
     setInterval(updateClockAndAutoField, 1000);
+    function checkAccessMode() {
+      const params = new URLSearchParams(window.location.search);
+      const isAdminMode = params.get("admin") === "1";
+      const visitorBtn = document.getElementById("visitorNavBtn");
+      const adminBtn = document.getElementById("adminNavBtn");
+
+      if (isAdminMode) {
+        visitorBtn.style.display = "inline-block";
+        adminBtn.style.display = "inline-block";
+      } else {
+        visitorBtn.style.display = "none";
+        adminBtn.style.display = "none";
+        switchMainView("visitorView");
+      }
+    }
   </script>
 </body>
 </html>
